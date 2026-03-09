@@ -1,0 +1,150 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  background: #0b0f18;
+  color: white;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  width: 350px;
+  background: linear-gradient(180deg, #111827, #0f172a);
+  padding: 25px;
+  overflow-y: auto;
+  box-shadow: 4px 0 25px rgba(0,0,0,0.6);
+  z-index: 1000;
+}
+
+.flight-header .status {
+  font-size: 12px;
+  color: #22d3ee;
+  margin-bottom: 6px;
+}
+
+.flight-header h2 {
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+.aircraft {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.aircraft img {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.shipment-info {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+.carrier {
+  font-weight: 600;
+}
+
+.coords {
+  font-size: 12px;
+  color: #94a3b8;
+}
+
+/* ROUTE CARDS */
+
+.route-cards {
+  display: flex;
+  gap: 12px;
+}
+
+.card {
+  flex: 1;
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+.card h4 {
+  margin-bottom: 5px;
+}
+
+.card span {
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+/* MAP */
+
+#map {
+  flex: 1;
+  height: 100%;
+  min-height: 400px; /* ensure visible map on medium screens */
+}
+
+/* Leaflet dark tweak */
+
+.leaflet-control-zoom a {
+  background-color: #1e293b !important;
+  color: white !important;
+  border: none !important;
+}
+
+/* ---------- RESPONSIVE LAYOUT ---------- */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;      /* stack sidebar above map */
+    height: auto;                /* allow content to dictate height */
+    min-height: 100vh;
+  }
+
+  .sidebar {
+    width: 100%;                 /* full width on mobile */
+    padding: 16px 20px;
+  }
+
+  #map {
+    flex: none;                  /* don't try to fill leftover flex space */
+    width: 100%;
+    height: 50vh;                /* give the map a fixed, visible height */
+  }
+
+  .route-cards {
+    flex-direction: column;      /* cards under each other instead of side by side */
+  }
+
+  .card {
+    width: 100%;
+  }
+}
+
+/* Extra small phones */
+@media (max-width: 480px) {
+  .flight-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .aircraft img {
+    max-width: 220px;
+  }
+
+  .sidebar {
+    padding: 14px 16px;
+  }
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Cargo Live Tracking</title>
+
+  <!-- Leaflet CSS -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+
+    <div class="flight-header">
+      <p class="status">LIVE • IN TRANSIT</p>
+      <h2>AC902771US</h2>
+    </div>
+
+    <div class="aircraft">
+      <img src="https://images.unsplash.com/photo-1542296332-2e4473faf563" alt="Cargo Plane">
+    </div>
+
+    <div class="shipment-info">
+      <p class="carrier">Air Cargo Express</p>
+      <p class="coords">Tracking live via GPS</p>
+    </div>
+
+    <div class="route-cards">
+      <div class="card">
+        <h4>JFK</h4>
+        <p>New York (JFK)</p>
+        <span>Departed: 02:18 AM</span>
+      </div>
+
+      <div class="card">
+        <h4>NBO</h4>
+        <p>Nairobi (Jomo Kenyatta)</p>
+        <span>ETA: 12:05 PM</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- MAP -->
+  <div id="map"></div>
+
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
